@@ -1,13 +1,13 @@
 # IPL Chase Win Probability Engine
 
-[![CI](https://github.com/tashakaggarwal/es335-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/tashakaggarwal/es335-2026/actions/workflows/ci.yml)
+[![CI](https://github.com/tashakaggarwal/es335-iplpredictor/actions/workflows/ci.yml/badge.svg)](https://github.com/tashakaggarwal/es335-iplpredictor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Calibrated over-by-over and ball-by-ball win probability engine for Indian Premier League (IPL) run chases (2008–2026), built with a leakage-free temporal ML pipeline (`src/ipl_winprob/`), count-weighted empirical Duckworth–Lewis–Stern (DLS) resource curves, modern GBDT benchmarks (LightGBM, XGBoost, scikit-learn HGB), and a zero-backend interactive web app featuring real-time exact linear Shapley feature attributions.
 
 > **Author:** Tashak Aggarwal (Roll No. 25110321)  
-> **Live Demo:** [https://tashakaggarwal.github.io/es335-2026/](https://tashakaggarwal.github.io/es335-2026/)  
-> **Repository:** [https://github.com/tashakaggarwal/es335-2026](https://github.com/tashakaggarwal/es335-2026)
+> **Live Demo:** [https://tashakaggarwal.github.io/es335-iplpredictor/](https://tashakaggarwal.github.io/es335-iplpredictor/)  
+> **Repository:** [https://github.com/tashakaggarwal/es335-iplpredictor](https://github.com/tashakaggarwal/es335-iplpredictor)
 
 ---
 

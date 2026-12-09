@@ -25,7 +25,7 @@
       <a href="#method">Models &amp; Pipeline</a>
       <a href="#results">Test Results &amp; Errors</a>
       <a href="#limits">Limitations</a>
-      <a href="https://github.com/tashakaggarwal/es335-2026" target="_blank" rel="noopener" class="icon-btn" title="View GitHub Repository" aria-label="View GitHub Repository">
+      <a href="https://github.com/tashakaggarwal/es335-iplpredictor" target="_blank" rel="noopener" class="icon-btn" title="View GitHub Repository" aria-label="View GitHub Repository">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
           <path d="M12 0.297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385 0.6 0.113 0.82-0.258 0.82-0.577 0-0.285-0.01-1.04-0.015-2.04-3.338 0.724-4.042-1.61-4.042-1.61-0.546-1.385-1.335-1.755-1.335-1.755-1.087-0.744 0.084-0.729 0.084-0.729 1.205 0.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495 0.998 0.108-0.776 0.417-1.305 0.76-1.605-2.665-0.3-5.466-1.332-5.466-5.93 0-1.31 0.465-2.38 1.235-3.22-0.135-0.303-0.54-1.523 0.105-3.176 0 0 1.005-0.322 3.3 1.23 0.96-0.267 1.98-0.399 3-0.405 1.02 0.006 2.04 0.138 3 0.405 2.28-1.552 3.285-1.23 3.285-1.23 0.645 1.653 0.24 2.873 0.12 3.176 0.765 0.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92 0.42 0.36 0.81 1.096 0.81 2.22 0 1.606-0.015 2.896-0.015 3.286 0 0.315 0.21 0.69 0.825 0.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
         </svg>
@@ -59,7 +59,7 @@
     <a class="pill-link primary-pill" href="#explorer">Explore Held-Out Matches</a>
     <a class="pill-link" href="#live">Live 39-Feature Predictor</a>
     <a class="pill-link" href="#results">Jump to Test Results &amp; Error Analysis</a>
-    <a class="pill-link" href="https://github.com/tashakaggarwal/es335-2026" target="_blank" rel="noopener">Repository &amp; Notebooks (GitHub) ↗</a>
+    <a class="pill-link" href="https://github.com/tashakaggarwal/es335-iplpredictor" target="_blank" rel="noopener">Repository &amp; Notebooks (GitHub) ↗</a>
   </div>
 </div>
 
@@ -97,8 +97,8 @@
         <h3>Data Source, Size &amp; Quality</h3>
         <dl class="plain">
           <dt>Source &amp; Volume</dt>
-          <dd><a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> IPL ball-by-ball JSONs (2008–2026): <b>1,185</b> regular chases (<b>21,251</b> 2nd-innings over rows; <b>22,438</b> 1st-innings rows for training DLS). See <a href="https://github.com/tashakaggarwal/es335-2026/blob/main/scripts/parse_cricsheet.py" target="_blank" rel="noopener"><span class="code-tag">parse_cricsheet.py</span></a>.</dd>
-          <dt>58 Excluded Matches (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/data/parsed/match_log.csv" target="_blank" rel="noopener"><span class="code-tag">match_log.csv</span></a>)</dt>
+          <dd><a href="https://cricsheet.org/" target="_blank" rel="noopener">Cricsheet</a> IPL ball-by-ball JSONs (2008–2026): <b>1,185</b> regular chases (<b>21,251</b> 2nd-innings over rows; <b>22,438</b> 1st-innings rows for training DLS). See <a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/scripts/parse_cricsheet.py" target="_blank" rel="noopener"><span class="code-tag">parse_cricsheet.py</span></a>.</dd>
+          <dt>58 Excluded Matches (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/data/parsed/match_log.csv" target="_blank" rel="noopener"><span class="code-tag">match_log.csv</span></a>)</dt>
           <dd><b>25</b> ties/no-results, <b>23</b> rain-affected DLS chases, and <b>10</b> shortened matches (&lt;20 overs).</dd>
           <dt>Quality Issues Resolved</dt>
           <dd>(1) <b>Scoring inflation:</b> mean target rose from 165.8 to 195.4. (2) <b>Entity drift:</b> 60 venue names unified into 36 grounds; renamed teams mapped. (3) <b>Ball rules:</b> wides/no-balls &amp; <span class="code-tag">retired hurt</span> handled accurately.</dd>
@@ -111,7 +111,7 @@
           <dt>1. Era-Adjusted Target (<span class="code-tag">target_vs_venue_par</span>)</dt>
           <dd>Raw <span class="code-tag">target</span> shifts across eras; subtracting past-only venue par reduces out-of-range test rows to <b>0.8%</b>.</dd>
           <dt>2. Empirical Exponential DLS Curve</dt>
-          <dd>Non-linear <span class="code-tag">dls_resources</span> and <span class="code-tag">par_score_diff</span> fit strictly on 2008–2023 1st innings (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/data/features/dls_params.json" target="_blank" rel="noopener"><span class="code-tag">dls_params.json</span></a>) replace linear <span class="code-tag">balls &times; wickets</span>.</dd>
+          <dd>Non-linear <span class="code-tag">dls_resources</span> and <span class="code-tag">par_score_diff</span> fit strictly on 2008–2023 1st innings (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/data/features/dls_params.json" target="_blank" rel="noopener"><span class="code-tag">dls_params.json</span></a>) replace linear <span class="code-tag">balls &times; wickets</span>.</dd>
           <dt>3. Cap RRR &amp; Shrink Small Samples</dt>
           <dd><span class="code-tag">required_run_rate</span> capped at 36.0; player/venue/form priors shrunk via Empirical Bayes; recency weights (<span class="code-tag">&lambda; = 0.08</span>) applied.</dd>
         </dl>
@@ -120,7 +120,7 @@
 
     <div class="method-grid" style="margin-top:20px">
       <div class="card-panel">
-        <h3>Chronological Split by Season (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/scripts/data_split.py" target="_blank" rel="noopener"><span class="code-tag">data_split.py</span></a>)</h3>
+        <h3>Chronological Split by Season (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/scripts/data_split.py" target="_blank" rel="noopener"><span class="code-tag">data_split.py</span></a>)</h3>
         <div class="table-scroll">
           <table class="compact-table">
             <thead>
@@ -160,7 +160,7 @@
                 <td>2,434</td>
                 <td>195.4</td>
                 <td>56.5%</td>
-                <td class="wrap-cell">Evaluated <b>once</b> in <a href="https://github.com/tashakaggarwal/es335-2026/blob/main/notebooks/04_final_test.ipynb" target="_blank" rel="noopener">NB 04</a> (refit on 2008–24)</td>
+                <td class="wrap-cell">Evaluated <b>once</b> in <a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/notebooks/04_final_test.ipynb" target="_blank" rel="noopener">NB 04</a> (refit on 2008–24)</td>
               </tr>
             </tbody>
           </table>
@@ -168,7 +168,7 @@
       </div>
 
       <div class="card-panel">
-        <h3>Feature Groups: 39 Engineered &rarr; 11 Selected (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/data/features/feature_dictionary.csv" target="_blank" rel="noopener"><span class="code-tag">feature_dictionary.csv</span></a>)</h3>
+        <h3>Feature Groups: 39 Engineered &rarr; 11 Selected (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/data/features/feature_dictionary.csv" target="_blank" rel="noopener"><span class="code-tag">feature_dictionary.csv</span></a>)</h3>
         <div class="table-scroll">
           <table class="compact-table">
             <thead>
@@ -398,7 +398,7 @@
 <section id="method" aria-labelledby="method-h">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">5. Baselines, Models &amp; Validation Selection (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/notebooks/03_baselines_and_models.ipynb" target="_blank" rel="noopener">Notebook 03 ↗</a>)</span>
+      <span class="kicker">5. Baselines, Models &amp; Validation Selection (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/notebooks/03_baselines_and_models.ipynb" target="_blank" rel="noopener">Notebook 03 ↗</a>)</span>
       <h2 id="method-h">Models Compared &amp; Evaluation Protocol</h2>
       <p class="intro">Three baselines and four ML model families were tuned via 5-fold <span class="code-tag">GroupKFold</span> on 2008–2023 and compared on the 2024 validation season (70 matches, 1,239 over states).</p>
     </div>
@@ -420,14 +420,14 @@
         <h3>Leakage Controls &amp; Profiling Note</h3>
         <dl class="plain">
           <dt>Past-Only History &amp; In-Fold Pipelines</dt>
-          <dd>Historical features use matches strictly prior to match date (verified on 60 random matches in <a href="https://github.com/tashakaggarwal/es335-2026/blob/main/notebooks/02_features.ipynb" target="_blank" rel="noopener">NB 02</a> with <b>0 disagreements</b>). Median imputation and scaling run inside CV <span class="code-tag">Pipeline</span> folds; trees use <span class="code-tag">early_stopping=False</span>.</dd>
+          <dd>Historical features use matches strictly prior to match date (verified on 60 random matches in <a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/notebooks/02_features.ipynb" target="_blank" rel="noopener">NB 02</a> with <b>0 disagreements</b>). Median imputation and scaling run inside CV <span class="code-tag">Pipeline</span> folds; trees use <span class="code-tag">early_stopping=False</span>.</dd>
           <dt>Locked Test Set &amp; Honesty Note</dt>
-          <dd>Notebooks 01/03 assert <span class="code-tag">season &lt; 2025</span>; <a href="https://github.com/tashakaggarwal/es335-2026/blob/main/notebooks/04_final_test.ipynb" target="_blank" rel="noopener">NB 04</a> locks <span class="code-tag">test_results.json</span> after one run. <b>Honesty note:</b> aggregate season target averages were seen during initial profiling, motivating par-normalized features.</dd>
+          <dd>Notebooks 01/03 assert <span class="code-tag">season &lt; 2025</span>; <a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/notebooks/04_final_test.ipynb" target="_blank" rel="noopener">NB 04</a> locks <span class="code-tag">test_results.json</span> after one run. <b>Honesty note:</b> aggregate season target averages were seen during initial profiling, motivating par-normalized features.</dd>
         </dl>
       </div>
     </div>
 
-    <h3 class="sub-heading">2024 Validation Benchmark (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/validation_table.csv" target="_blank" rel="noopener"><span class="code-tag">results/validation_table.csv</span></a>)</h3>
+    <h3 class="sub-heading">2024 Validation Benchmark (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/validation_table.csv" target="_blank" rel="noopener"><span class="code-tag">results/validation_table.csv</span></a>)</h3>
     <div class="table-scroll">
       <table class="compact-table">
         <thead>
@@ -549,7 +549,7 @@
 
     <div class="method-grid" style="margin-top:20px">
       <div class="card-panel">
-        <h3>Feature-Group Ablation Ladder (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/feature_ladder.csv" target="_blank" rel="noopener"><span class="code-tag">feature_ladder.csv</span></a>)</h3>
+        <h3>Feature-Group Ablation Ladder (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/feature_ladder.csv" target="_blank" rel="noopener"><span class="code-tag">feature_ladder.csv</span></a>)</h3>
         <div class="table-scroll">
           <table class="compact-table">
             <thead>
@@ -635,11 +635,11 @@
 <section id="results" aria-labelledby="results-h">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">6. 2025–2026 Holdout Performance &amp; Error Analysis (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/notebooks/04_final_test.ipynb" target="_blank" rel="noopener">Notebook 04 ↗</a>)</span>
+      <span class="kicker">6. 2025–2026 Holdout Performance &amp; Error Analysis (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/notebooks/04_final_test.ipynb" target="_blank" rel="noopener">Notebook 04 ↗</a>)</span>
       <h2 id="results-h">Held-Out Test Evaluation &amp; Error Analysis</h2>
       <p class="intro" id="results-intro"></p>
     </div>
-    <div class="table-scroll"><table id="results-table"><caption class="note" style="text-align:left;padding:10px 14px;caption-side:bottom">Lower log loss and Brier score are better. 95% confidence intervals resample whole matches (2,000 replicates). Source: <a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/final/test_table.csv" target="_blank" rel="noopener">results/final/test_table.csv</a>.</caption></table></div>
+    <div class="table-scroll"><table id="results-table"><caption class="note" style="text-align:left;padding:10px 14px;caption-side:bottom">Lower log loss and Brier score are better. 95% confidence intervals resample whole matches (2,000 replicates). Source: <a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/final/test_table.csv" target="_blank" rel="noopener">results/final/test_table.csv</a>.</caption></table></div>
     <p id="results-read" class="callout-text"></p>
     <div class="charts">
       <figure><h3>Probability Calibration</h3><svg id="cal" role="img" viewBox="0 0 380 340" aria-label="Calibration chart"></svg>
@@ -647,14 +647,14 @@
       <figure><h3>Log Loss by Over</h3><svg id="byover" role="img" viewBox="0 0 380 340" aria-label="Log loss by over"></svg>
         <figcaption>Average log loss after each over. Early on uncertainty is high; late in the chase outcomes are mostly decided.</figcaption></figure>
       <figure><h3>Permutation Feature Importance</h3><svg id="imp" role="img" viewBox="0 0 380 340" aria-label="Feature importance"></svg>
-        <figcaption>Permutation test log-loss increase (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/final/test_permutation_importance.csv" target="_blank" rel="noopener">CSV</a>). Under collinearity-safe drop-column refitting (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/final/test_drop_column_importance.csv" target="_blank" rel="noopener">CSV</a>), <span class="code-tag">target_vs_venue_par</span> (+0.0092) and <span class="code-tag">par_score_diff</span> (+0.0021) are most irreplaceable. Predictive, not causal.</figcaption></figure>
+        <figcaption>Permutation test log-loss increase (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/final/test_permutation_importance.csv" target="_blank" rel="noopener">CSV</a>). Under collinearity-safe drop-column refitting (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/final/test_drop_column_importance.csv" target="_blank" rel="noopener">CSV</a>), <span class="code-tag">target_vs_venue_par</span> (+0.0092) and <span class="code-tag">par_score_diff</span> (+0.0021) are most irreplaceable. Predictive, not causal.</figcaption></figure>
     </div>
 
     <h3 class="sub-heading" id="ball-bench-meta">Ball-by-Ball Granularity &amp; Modern GBDT Benchmark (131,586 Legal Deliveries)</h3>
-    <div class="table-scroll"><table id="ball-results-table"><caption class="note" style="text-align:left;padding:10px 14px;caption-side:bottom">Evaluated on 15,053 held-out 2025–2026 legal deliveries across 138 matches (refitted on 116,533 deliveries from 2008–2024). Even at 6&times; data scale with monotonic LightGBM &amp; XGBoost, domain-engineered logistic regression achieves the lowest log loss and Brier score. Source: <a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/final/ball_by_ball_test_table.csv" target="_blank" rel="noopener">ball_by_ball_test_table.csv</a>.</caption></table></div>
+    <div class="table-scroll"><table id="ball-results-table"><caption class="note" style="text-align:left;padding:10px 14px;caption-side:bottom">Evaluated on 15,053 held-out 2025–2026 legal deliveries across 138 matches (refitted on 116,533 deliveries from 2008–2024). Even at 6&times; data scale with monotonic LightGBM &amp; XGBoost, domain-engineered logistic regression achieves the lowest log loss and Brier score. Source: <a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/final/ball_by_ball_test_table.csv" target="_blank" rel="noopener">ball_by_ball_test_table.csv</a>.</caption></table></div>
 
     <!-- ERROR ANALYSIS SUBSECTION -->
-    <h3 class="sub-heading">Error Analysis (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/final/test_match_errors.csv" target="_blank" rel="noopener"><span class="code-tag">test_match_errors.csv</span></a>)</h3>
+    <h3 class="sub-heading">Error Analysis (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/final/test_match_errors.csv" target="_blank" rel="noopener"><span class="code-tag">test_match_errors.csv</span></a>)</h3>
     <div class="card-panel" style="margin-bottom:20px">
       <h3>Representative High-Loss Test Matches (Model beat Rule B in 104 / 138 matches)</h3>
       <div class="table-scroll">
@@ -778,7 +778,7 @@
     </div>
 
     <div class="card-panel" style="margin-top:20px">
-      <h3>Season &amp; Target Shift Breakdown (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/results/final/test_by_season.csv" target="_blank" rel="noopener"><span class="code-tag">test_by_season.csv</span></a>)</h3>
+      <h3>Season &amp; Target Shift Breakdown (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/results/final/test_by_season.csv" target="_blank" rel="noopener"><span class="code-tag">test_by_season.csv</span></a>)</h3>
       <div class="table-scroll">
         <table class="compact-table">
           <thead>
@@ -873,7 +873,7 @@
         <ul class="tight" id="limits-list"></ul>
       </div>
       <div class="card-panel">
-        <h3>Reproduction Steps &amp; CI (<a href="https://github.com/tashakaggarwal/es335-2026/blob/main/README.md" target="_blank" rel="noopener">README.md ↗</a>)</h3>
+        <h3>Reproduction Steps &amp; CI (<a href="https://github.com/tashakaggarwal/es335-iplpredictor/blob/main/README.md" target="_blank" rel="noopener">README.md ↗</a>)</h3>
         <ol class="steps" style="font-size:0.9rem;margin-bottom:10px">
           <li><span class="code-tag">pip install -e ".[dev]"</span> &amp; <span class="code-tag">python scripts/download_data.py</span></li>
           <li>Run full reproducible pipeline: <span class="code-tag">python -m ipl_winprob.pipeline</span> (parses 1,243 JSONs, fits DLS curve, runs 60-match leakage audit, benchmarks LR/HGB/LightGBM/XGBoost/MLP + 131k ball-by-ball deliveries, exports <span class="code-tag">site_data.json</span>)</li>

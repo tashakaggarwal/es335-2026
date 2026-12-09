@@ -45,7 +45,7 @@ def export_site_data(
     val_table: Optional[pd.DataFrame] = None,
     ball_benchmark: Optional[dict] = None,
     author: str = "Tashak Aggarwal",
-    repo_url: str = "https://github.com/tashakaggarwal/es335-2026",
+    repo_url: str = "https://github.com/tashakaggarwal/es335-iplpredictor",
     out_path: Path = Path("site/data/site_data.json"),
 ) -> dict:
     """Build and write site_data.json, verifying <1e-6 parity between sklearn and hand-computed logits."""
